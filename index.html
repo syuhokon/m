@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>メールを開く</title>
+<style>
+body{margin:0;font:17px/1.6 -apple-system,"Hiragino Sans",sans-serif;background:#fff;color:#111;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}}
+a.btn{display:block;padding:16px 28px;border-radius:12px;background:#1a5fd0;color:#fff;text-decoration:none;font-weight:700;text-align:center}
+p{margin:12px 0 0;font-size:13px;opacity:.7;text-align:center}
+</style>
+</head>
+<body>
+<div>
+<a class="btn" id="go" href="#">メールを開く</a>
+<p id="note">開かないときは上のボタンを押してください</p>
+</div>
+<script>
+{
+  const raw = decodeURIComponent(location.hash.slice(1) || "");
+  const id = raw.replace(/^<|>$/g, "");
+  const go = document.getElementById("go");
+  if (!id) {
+    document.getElementById("note").textContent = "リンクにメールの指定がありません";
+    go.style.display = "none";
+  } else {
+    const url = "message:%3C" + encodeURIComponent(id).replace(/%40/g, "@") + "%3E";
+    go.href = url;
+    location.replace(url);
+  }
+}
+</script>
+</body>
+</html>
